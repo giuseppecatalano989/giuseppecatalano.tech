@@ -3,6 +3,56 @@
 Data: 27 novembre 2026 · Ambito: portfolio nella radice (`index.html`, `styles.css`, `script.js`, `vercel.json`).
 I progetti dimostrativi sono esaminati solo dove toccano il portfolio, cioè i test e i link.
 
+## Audit dei testi (2 dicembre 2026)
+
+Ambito: tutti i testi visibili del portfolio (`index.html`), compresa la descrizione per i motori di ricerca e quella per la condivisione dei link.
+I testi dentro i progetti dimostrativi sono esclusi. Gli slogan delle anteprime («Il timone del tuo ristorante», «Riprendi il filo» e così via)
+sono quelli dei progetti stessi.
+
+Prima passata: 🔴 2 · 🟠 2 · 🟡 11. Tutti corretti, tranne l'indirizzo nel codice (vedi sotto).
+Seconda passata, con i dati del percorso: 🟠 1 · 🟡 3, da decidere.
+
+### Dati forniti da Giuseppe
+
+- 20 anni nell'informatica, in Italia e in Inghilterra: SysAdmin, poi Tech Lead, IT Project Manager e Senior IT Systems Engineer.
+  Software, SQL, reti, Windows, Active Directory, firewall, hardware.
+- Città: omessa. Foto: rimandata. Link: solo LinkedIn (già presente).
+- Disponibilità: progetti e consulenze (non assunzione).
+- Modelli AI: da non nominare.
+
+### Prima passata: cosa è stato corretto
+
+| Gravità | Dove | Problema | Correzione fatta |
+|---|---|---|---|
+| 🔴 | Chi sono, titolo | «Piacere, Giuseppe.» era colloquiale e fuori tono. | «Chi firma queste tavole.» |
+| 🔴 | Contatti, pulsante | Mostrava l'indirizzo vecchio (gmail). | Il pulsante dice «Email» e apre `mailto:` con l'indirizzo iCloud. |
+| 🟠 | Chi sono, testo | Non diceva nulla della persona. | Tre paragrafi: vent'anni di IT in Italia e Inghilterra, il passaggio al progetto con l'AI, «Sono disponibile per progetti e consulenze.». |
+| 🟠 | Metodo ripetuto 9 volte | Lo stesso concetto in quasi ogni tavola. | Resta per intero nell'apertura e nella Tav. 03. Dettaglio A ora dice che tipo di software e per chi. Il Dettaglio B parte da «Parto da chi visiterà il sito». Le descrizioni per Google e per la condivisione e la scheda «Chi sono» lo citano solo di passaggio. |
+| 🟡 | Scheda tecnica | Ripeteva 8/4/3 e il metodo. | Ora contiene Qualifica, Anni nell'IT (20), Ruoli, Competenze, Paesi, Disponibilità. |
+| 🟡 | Nota a mano in apertura | «la mente dietro l'idea» era una frase fatta. | «vent'anni di IT»: è il dato più forte e prima non si vedeva in apertura. |
+| 🟡 | Descrizione per i motori | «li costruisco», vaga. | Apre con i vent'anni di IT, poi «li faccio costruire all'intelligenza artificiale, controllando ogni passaggio». |
+| 🟡 | Descrizione per la condivisione | Mancavano i siti web. | Aggiunti, con i vent'anni di IT. |
+| 🟡 | Dettaglio B | Il frammento d'apertura ripeteva il titolo. | Tolto. |
+| 🟡 | Distinta | «Uso degli strumenti e approvazioni» non era uno strumento. | Unita alla riga «Modelli AI», che resta generica come richiesto. |
+| 🟡 | Titolo Tav. 04 | Ripeteva i contatori. | «Dal gestionale all'agente AI, da aprire e provare.» |
+| 🟡 | Contatti | Invitava anche chi cerca per un ruolo e ripeteva «confronto su AI». | «Scrivetemi per un progetto o per una consulenza.»; nel riquadro «Progetti e consulenze sull'intelligenza artificiale». Il titolo «Parliamo del vostro progetto.» ora è coerente e resta. |
+| 🟡 | Etichetta Tav. 05 | «Scheda tecnica» doppia. | L'etichetta ora è «Profilo». |
+| 🟡 | Indirizzo nel codice | È ancora leggibile dai programmi che raccolgono indirizzi. | **Non cambiato**: nasconderlo richiede JavaScript, e senza JavaScript il pulsante smetterebbe di funzionare. |
+
+Qualifica scelta: «Progettista di software e agenti AI», con il percorso (SysAdmin → Senior IT Systems Engineer) come esperienza.
+«Ingegnere» è evitato di proposito: in Italia è un titolo riservato agli iscritti all'albo. «Senior IT Systems Engineer» resta perché era il nome del ruolo in Inghilterra.
+
+### Seconda passata: da decidere
+
+| Gravità | Dove | Problema | Correzione proposta |
+|---|---|---|---|
+| 🟠 | `index.html`, piè di pagina | Ora il sito offre consulenze. Se le fatturate con partita IVA, la legge chiede di indicarla sul sito (art. 35 DPR 633/1972). | Inserire «P.IVA …» nel piè di pagina; serve il numero. Se non avete partita IVA, non serve nulla. |
+| 🟡 | Distinta degli strumenti (Tav. 02) | Avete detto di non voler rendere pubblico lo stack. Oggi la tabella non nomina modelli AI, ma elenca i linguaggi e le piattaforme (React, .NET, Python, Supabase…). | Consiglio di tenerla: in un portfolio è normale e dà concretezza. Se però la volete togliere, si toglie il riquadro E intero. |
+| 🟡 | Chi sono | Metis (pianificazione di progetti) e Minerva (service desk) sono vicinissimi al vostro mestiere di IT Project Manager e sistemista, ma il sito non lo dice. | Se è vero che nascono da lì, una frase in «Chi sono» lo renderebbe esplicito. |
+| 🟡 | Scheda tecnica | Lavorare anni in Inghilterra fa pensare all'inglese, ma non è scritto. | Riga «Lingue: italiano, inglese», se lo confermate. |
+
+Verifica: `npm test` 91 passati, 3 saltati di proposito, 0 falliti. Schermate di apertura, «Chi sono» e «Contatti» su desktop e Pixel 7 controllate.
+
 ## Esito delle correzioni (27 novembre 2026)
 
 **Corretti tutti i 51 problemi.** Il tema scuro resta quello di partenza; il chiaro si sceglie con il selettore
