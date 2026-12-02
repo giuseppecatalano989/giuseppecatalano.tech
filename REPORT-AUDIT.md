@@ -10,15 +10,17 @@ I testi dentro i progetti dimostrativi sono esclusi. Gli slogan delle anteprime 
 sono quelli dei progetti stessi.
 
 Prima passata: 🔴 2 · 🟠 2 · 🟡 11. Tutti corretti, tranne l'indirizzo nel codice (vedi sotto).
-Seconda passata, con i dati del percorso: 🟠 1 · 🟡 3, da decidere.
+Seconda passata, con i dati del percorso: 🟠 1 · 🟡 3. Tutti decisi e chiusi (vedi sotto).
+Terza passata: «Chi sono» riscritto in tono formale, come elenco.
 
 ### Dati forniti da Giuseppe
 
-- 20 anni nell'informatica, in Italia e in Inghilterra: SysAdmin, poi Tech Lead, IT Project Manager e Senior IT Systems Engineer.
+- 20 anni nell'informatica: System Administrator, Tech Lead, IT Project Manager e Senior IT Systems Engineer.
   Software, SQL, reti, Windows, Active Directory, firewall, hardware.
 - Città: omessa. Foto: rimandata. Link: solo LinkedIn (già presente).
 - Disponibilità: progetti e consulenze (non assunzione).
 - Modelli AI: da non nominare.
+- Nessun riferimento a luoghi, lingue o forme di distribuzione e fatturazione.
 
 ### Prima passata: cosa è stato corretto
 
@@ -26,9 +28,9 @@ Seconda passata, con i dati del percorso: 🟠 1 · 🟡 3, da decidere.
 |---|---|---|---|
 | 🔴 | Chi sono, titolo | «Piacere, Giuseppe.» era colloquiale e fuori tono. | «Chi firma queste tavole.» |
 | 🔴 | Contatti, pulsante | Mostrava l'indirizzo vecchio (gmail). | Il pulsante dice «Email» e apre `mailto:` con l'indirizzo iCloud. |
-| 🟠 | Chi sono, testo | Non diceva nulla della persona. | Tre paragrafi: vent'anni di IT in Italia e Inghilterra, il passaggio al progetto con l'AI, «Sono disponibile per progetti e consulenze.». |
+| 🟠 | Chi sono, testo | Non diceva nulla della persona. | Sostituito nella terza passata (vedi sotto). |
 | 🟠 | Metodo ripetuto 9 volte | Lo stesso concetto in quasi ogni tavola. | Resta per intero nell'apertura e nella Tav. 03. Dettaglio A ora dice che tipo di software e per chi. Il Dettaglio B parte da «Parto da chi visiterà il sito». Le descrizioni per Google e per la condivisione e la scheda «Chi sono» lo citano solo di passaggio. |
-| 🟡 | Scheda tecnica | Ripeteva 8/4/3 e il metodo. | Ora contiene Qualifica, Anni nell'IT (20), Ruoli, Competenze, Paesi, Disponibilità. |
+| 🟡 | Scheda tecnica | Ripeteva 8/4/3 e il metodo. | Ora contiene Qualifica, Anni nell'IT (20), Competenze, Disponibilità. |
 | 🟡 | Nota a mano in apertura | «la mente dietro l'idea» era una frase fatta. | «vent'anni di IT»: è il dato più forte e prima non si vedeva in apertura. |
 | 🟡 | Descrizione per i motori | «li costruisco», vaga. | Apre con i vent'anni di IT, poi «li faccio costruire all'intelligenza artificiale, controllando ogni passaggio». |
 | 🟡 | Descrizione per la condivisione | Mancavano i siti web. | Aggiunti, con i vent'anni di IT. |
@@ -39,17 +41,27 @@ Seconda passata, con i dati del percorso: 🟠 1 · 🟡 3, da decidere.
 | 🟡 | Etichetta Tav. 05 | «Scheda tecnica» doppia. | L'etichetta ora è «Profilo». |
 | 🟡 | Indirizzo nel codice | È ancora leggibile dai programmi che raccolgono indirizzi. | **Non cambiato**: nasconderlo richiede JavaScript, e senza JavaScript il pulsante smetterebbe di funzionare. |
 
-Qualifica scelta: «Progettista di software e agenti AI», con il percorso (SysAdmin → Senior IT Systems Engineer) come esperienza.
-«Ingegnere» è evitato di proposito: in Italia è un titolo riservato agli iscritti all'albo. «Senior IT Systems Engineer» resta perché era il nome del ruolo in Inghilterra.
+Qualifica scelta: «Progettista di software e agenti AI». «Ingegnere» è evitato di proposito: in Italia è un titolo riservato agli iscritti all'albo.
+«Senior IT Systems Engineer» resta perché è il nome del ruolo ricoperto.
 
-### Seconda passata: da decidere
+### Seconda passata: decisioni
 
-| Gravità | Dove | Problema | Correzione proposta |
-|---|---|---|---|
-| 🟠 | `index.html`, piè di pagina | Ora il sito offre consulenze. Se le fatturate con partita IVA, la legge chiede di indicarla sul sito (art. 35 DPR 633/1972). | Inserire «P.IVA …» nel piè di pagina; serve il numero. Se non avete partita IVA, non serve nulla. |
-| 🟡 | Distinta degli strumenti (Tav. 02) | Avete detto di non voler rendere pubblico lo stack. Oggi la tabella non nomina modelli AI, ma elenca i linguaggi e le piattaforme (React, .NET, Python, Supabase…). | Consiglio di tenerla: in un portfolio è normale e dà concretezza. Se però la volete togliere, si toglie il riquadro E intero. |
-| 🟡 | Chi sono | Metis (pianificazione di progetti) e Minerva (service desk) sono vicinissimi al vostro mestiere di IT Project Manager e sistemista, ma il sito non lo dice. | Se è vero che nascono da lì, una frase in «Chi sono» lo renderebbe esplicito. |
-| 🟡 | Scheda tecnica | Lavorare anni in Inghilterra fa pensare all'inglese, ma non è scritto. | Riga «Lingue: italiano, inglese», se lo confermate. |
+| Gravità | Dove | Decisione |
+|---|---|---|
+| 🟠 | Piè di pagina, P.IVA | Non serve. Nessun riferimento a distribuzione o fatturazione sul sito; tolto anche il promemoria nel codice del piè di pagina. |
+| 🟡 | Distinta degli strumenti (Tav. 02) | Resta com'è: linguaggi e piattaforme sì, modelli AI no. |
+| 🟡 | Metis e Minerva in «Chi sono» | Non citati: la scheda resta com'è. |
+| 🟡 | Lingue | Nessun riferimento alle lingue né ai paesi. Tolte la riga «Paesi» e ogni menzione nei testi e nella descrizione per i motori. |
+
+### Terza passata: «Chi sono» formale
+
+- Testo: niente più racconto «da dove parto e dove arrivo». Una frase d'apertura, poi l'elenco dei quattro ruoli, ciascuno con una riga
+  su cosa comporta (System Administrator, Tech Lead, IT Project Manager, Senior IT Systems Engineer). Chiudono l'attività di oggi
+  (requisiti, regole e architettura definiti da Giuseppe, codice scritto dall'AI, ogni risultato verificato prima del rilascio) e la disponibilità.
+- Scheda tecnica, Competenze: la lista fornita è ordinata in quattro gruppi, dal basso verso l'alto dello stack:
+  Infrastruttura (hardware, server e postazioni Windows, Active Directory) → Reti e sicurezza (reti aziendali e firewall)
+  → Dati e applicazioni (database SQL e software applicativo) → Gestione (progetti IT e coordinamento tecnico).
+- Tolta la riga «Ruoli» dalla scheda: i ruoli ora sono nel testo, così testo e scheda non si ripetono.
 
 Verifica: `npm test` 91 passati, 3 saltati di proposito, 0 falliti. Schermate di apertura, «Chi sono» e «Contatti» su desktop e Pixel 7 controllate.
 

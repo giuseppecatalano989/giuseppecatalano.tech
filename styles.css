@@ -432,6 +432,14 @@ main { padding: 0 var(--gutter); }
 .spec .num dd b { font-weight: 800; font-stretch: 70%; font-size: 42px; line-height: 1; color: var(--red); font-variant-numeric: tabular-nums; }
 .about-text p { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; }
 .about-text p + p { margin-top: 18px; color: var(--ink-2); }
+.about-roles { margin-top: 20px; border-top: 1px solid var(--grid-2); }
+.about-roles li { display: grid; grid-template-columns: 15em minmax(0, 1fr); gap: 4px 24px; padding: 12px 0; border-bottom: 1px solid var(--grid-2); font-size: 17px; line-height: 1.45; }
+.about-roles b { font-weight: 600; }
+.about-roles span { color: var(--ink-2); }
+.about-text .about-roles + p { margin-top: 24px; color: var(--ink-2); }
+.spec-groups li + li { margin-top: 10px; }
+.spec-groups b { display: block; font-weight: 600; }
+.spec-groups span { color: var(--ink-2); }
 
 /* ---------- Contatti ---------- */
 .contact { padding-bottom: clamp(80px, 10vw, 140px); }
@@ -549,6 +557,7 @@ main { padding: 0 var(--gutter); }
   .reg-row:hover .reg-name { transform: none; }
 }
 @media (max-width: 640px) {
+  .about-roles li { grid-template-columns: 1fr; }
   :root { --inset: 6px; }
   .ruler { display: none; }
   .tav-label span:last-child { display: none; }
