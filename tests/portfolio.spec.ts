@@ -87,7 +87,7 @@ test('le tavole chiuse restano trovabili con Ctrl+F e si aprono da sole', async 
   const chiuse = await page.locator('main .tav[hidden="until-found"]').count();
   expect(chiuse).toBe(5);
   // il testo delle tavole chiuse è nel documento
-  await expect(page.locator('#chi-sono')).toContainText('Scheda tecnica');
+  await expect(page.locator('#chi-sono')).toContainText('System Administrator');
   // il browser, trovando il testo, manda beforematch alla tavola
   await page.locator('#chi-sono').evaluate((t) => t.dispatchEvent(new Event('beforematch')));
   await expect(page.locator('#chi-sono')).toBeVisible();
