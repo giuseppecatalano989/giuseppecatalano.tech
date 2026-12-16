@@ -89,16 +89,6 @@ h1 em { font-weight: 400; }
 .lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 600px; margin-bottom: 34px; }
 .cta { display: flex; gap: 12px; flex-wrap: wrap; }
 
-/* Il fondale: la scena dell'app in un loop muto */
-.fondale { margin-top: clamp(48px, 7vw, 80px); }
-.fondale-scena {
-  position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #0f1316;
-  aspect-ratio: 1140 / 320; box-shadow: 0 40px 90px rgba(0, 0, 0, .45);
-}
-.fondale-scena video { width: 100%; height: 100%; object-fit: cover; }
-/* bordi sfumati: la scena sembra continuare oltre la cornice */
-.fondale-scena::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 60px 10px rgba(15, 19, 22, .55); }
-.fondale figcaption { margin-top: 14px; font-size: 14.5px; color: var(--muted); }
 
 /* Tratti: testo e schermata affiancati, alternati */
 .tratto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
@@ -151,13 +141,11 @@ h1 em { font-weight: 400; }
   .tratto { grid-template-columns: 1fr; }
   .tratto-rovescio .tratto-testo { order: 0; }
   .quote { grid-template-columns: 1fr 1fr; }
-  .fondale-scena { aspect-ratio: 5 / 2; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .quote { grid-template-columns: 1fr; }
   .quote li { padding-right: 0; }
-  .fondale-scena { aspect-ratio: 2 / 1; border-radius: 14px; }
   .cta .btn { flex: 1 1 100%; justify-content: center; }
   .finestra-barra b { display: none; }
 }

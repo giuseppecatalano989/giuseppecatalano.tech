@@ -1,21 +1,5 @@
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- Il fondale: la scena dell'app gira solo quando si vede ----------
-   Con il movimento ridotto resta il fotogramma fisso con le quote. */
-const fondale = document.getElementById('fondale');
-let fondaleInVista = !('IntersectionObserver' in window);
-const gira = () => { if (fondale && !reduce && fondaleInVista) fondale.play().catch(() => {}); };
-if (fondale && !reduce) {
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => entries.forEach((e) => {
-      fondaleInVista = e.isIntersecting;
-      if (fondaleInVista) gira(); else fondale.pause();
-    }), { threshold: 0.2 }).observe(fondale);
-  } else {
-    gira();
-  }
-}
-
 /* ---------- La sagola: il piombo scende con la pagina e segna la profondità ---------- */
 const sagola = document.querySelector('.sagola');
 const profondita = document.getElementById('profondita');
@@ -37,7 +21,7 @@ if (sagola && profondita) {
 }
 
 /* ---------- Comparse ---------- */
-const targets = document.querySelectorAll('.hero-copy > *, .fondale, .tratto-testo, .finestra, .sec-head, .quote li, .final > *');
+const targets = document.querySelectorAll('.hero-copy > *, .tratto-testo, .finestra, .sec-head, .quote li, .final > *');
 targets.forEach((el) => el.classList.add('rv'));
 if (reduce || !('IntersectionObserver' in window)) {
   targets.forEach((el) => el.classList.add('in'));
@@ -73,7 +57,6 @@ function pickVersion() {
 demoBtns.forEach((btn) => btn.addEventListener('click', () => {
   pickVersion();
   modal.showModal();
-  if (fondale) fondale.pause();
   video.currentTime = 0;
   video.muted = false;
   // Se il browser rifiuta l'audio, parte comunque senza: il volume resta nei comandi
@@ -82,4 +65,4 @@ demoBtns.forEach((btn) => btn.addEventListener('click', () => {
 const closeDemo = () => modal.close();
 modal.querySelector('[data-close]').addEventListener('click', closeDemo);
 modal.addEventListener('click', (e) => { if (e.target === modal) closeDemo(); });
-modal.addEventListener('close', () => { video.pause(); gira(); });
+modal.addEventListener('close', () => video.pause());
