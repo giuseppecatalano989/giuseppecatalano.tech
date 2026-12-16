@@ -60,7 +60,14 @@ let server;
     const el = document.querySelector(sel);
     scrollTo(0, scrollY + el.getBoundingClientRect().top - m);
   }, sel, margine);
-  const scatta = async (nome) => { await pausa(500); await page.screenshot({ path: path.join(OUT, `${nome}.png`) }); console.log('schermata', nome); };
+  const scatta = async (nome) => {
+    // I nomi sono fissi, scritti in questo file: il controllo impedisce che diventino un percorso
+    if (!/^[a-z0-9-]+$/.test(nome)) throw new Error(`nome di schermata non valido: ${nome}`);
+    await pausa(500);
+    // nosemgrep: javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal (nomi fissi, validati sopra)
+    await page.screenshot({ path: path.join(OUT, `${nome}.png`) });
+    console.log('schermata', nome);
+  };
 
   // Il primo giro dei test sul fondale, registrato senza cursore per il loop
   const cdp = await page.createCDPSession();
