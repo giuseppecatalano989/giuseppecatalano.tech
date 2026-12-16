@@ -1,0 +1,46 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "tools/video/**"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "scandaglio/**"
+        ],
+        "createdAt": "2026-12-16T09:56:51.169Z",
+        "reason": "È il font dell'interfaccia dell'app Scandaglio: la vetrina lo riprende di proposito"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "scandaglio/index.html"
+        ],
+        "createdAt": "2026-12-16T09:56:51.175Z",
+        "reason": "Spectral corsivo è il carattere del logo di Scandaglio; resta solo nella seconda riga del titolo principale"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "scandaglio/index.html"
+        ],
+        "createdAt": "2026-12-16T09:57:00.228Z",
+        "reason": "Barra della finestra: il titolo è centrato in assoluto con 7-8px sopra e sotto, misurati nel browser"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "scandaglio/**"
+        ],
+        "createdAt": "2026-12-16T09:57:03.710Z",
+        "reason": "Sono le isobate della carta nautica, il motivo di Scandaglio, al 3,5% di opacità"
+      }
+    ]
+  }
+}

@@ -66,7 +66,7 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
   border: 1px solid var(--sea); background: var(--sea); color: #0d1a22; font-weight: 600; font-size: 16px;
   transition: transform .2s var(--ease), box-shadow .2s;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(134, 191, 220, .22); }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
 .btn:active { transform: translateY(0) scale(.98); }
 .btn-play[hidden] { display: none; }
 .play-ic { width: 26px; height: 26px; border-radius: 50%; background: #0d1a22; display: grid; place-items: center; }
@@ -75,17 +75,15 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var
 /* Testi comuni */
 main { position: relative; }
 section { width: var(--wrap); margin-inline: auto; padding: clamp(80px, 11vw, 140px) 0; }
-.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--sea); margin-bottom: 14px; }
 h1, h2 { font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
 h2 { font-size: clamp(32px, 4.2vw, 50px); line-height: 1.08; }
-h2 em, h1 em { letter-spacing: -.01em; }
+h1 em { letter-spacing: -.01em; }
 
 /* Hero */
 .hero { padding-top: clamp(56px, 8vw, 96px); padding-bottom: clamp(60px, 8vw, 100px); }
 .hero-copy { max-width: 760px; }
 .stato { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; color: var(--muted); margin-bottom: 28px; }
-.stato i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(91, 201, 138, .6); animation: battito 2.4s ease-out infinite; }
-@keyframes battito { 70% { box-shadow: 0 0 0 7px rgba(91, 201, 138, 0); } 100% { box-shadow: 0 0 0 0 rgba(91, 201, 138, 0); } }
+.stato i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
 h1 { font-size: clamp(46px, 7.4vw, 96px); line-height: 1; margin-bottom: 26px; }
 h1 em { font-weight: 400; }
 .lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); max-width: 600px; margin-bottom: 34px; }
@@ -106,14 +104,14 @@ h1 em { font-weight: 400; }
 .tratto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
 .tratto-rovescio .tratto-testo { order: 2; }
 .tratto-testo h2 { margin-bottom: 20px; }
-.tratto-testo > p:not(.eyebrow) { color: var(--muted); max-width: 52ch; }
+.tratto-testo > p { color: var(--muted); max-width: 52ch; }
 .note { margin-top: 24px; display: grid; gap: 10px; font-size: 15.5px; }
 .note li { display: flex; gap: 12px; align-items: baseline; }
 .note li::before { content: ''; flex: none; width: 14px; height: 1px; background: var(--sea); transform: translateY(-4px); }
 
 /* Finestra dell'app */
-.finestra { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 30px 70px rgba(0, 0, 0, .45); }
-.finestra-barra { display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; background: #202428; border-bottom: 1px solid var(--line); position: relative; }
+.finestra { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface); box-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 24px 40px -16px rgba(0, 0, 0, .55); }
+.finestra-barra { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #202428; border-bottom: 1px solid var(--line); position: relative; }
 .finestra-barra i { width: 11px; height: 11px; border-radius: 50%; background: #4a5057; }
 .finestra-barra i:nth-child(1) { background: #ec6a5e; } .finestra-barra i:nth-child(2) { background: #f4bf4f; } .finestra-barra i:nth-child(3) { background: #61c554; }
 .finestra-barra b { position: absolute; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 500; color: var(--muted); pointer-events: none; }
@@ -121,7 +119,7 @@ h1 em { font-weight: 400; }
 /* Dodici test: un elenco di quote */
 .test .sec-head { max-width: 720px; margin-bottom: clamp(40px, 5vw, 64px); }
 .test .sec-head h2 { margin-bottom: 18px; }
-.test .sec-head > p:not(.eyebrow) { color: var(--muted); }
+.test .sec-head > p { color: var(--muted); }
 .quote { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); margin-bottom: clamp(56px, 7vw, 88px); }
 .quote li { display: grid; grid-template-columns: auto 1fr; align-content: start; column-gap: 14px; row-gap: 4px; padding: 22px 22px 24px 0; border-bottom: 1px solid var(--line); }
 .quote b { font-weight: 600; font-size: 17px; }
@@ -175,7 +173,7 @@ h1 em { font-weight: 400; }
 .demo-frame {
   width: min(92vw, calc(80vh * 16 / 9), 1280px); aspect-ratio: 16 / 9;
   border-radius: 18px; overflow: hidden; background: var(--bg); border: 1px solid var(--line);
-  box-shadow: 0 40px 100px rgba(0, 0, 0, .7), 0 0 140px rgba(134, 191, 220, .1);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, .7);
 }
 .demo-frame video { width: 100%; height: 100%; object-fit: contain; background: var(--bg); }
 @media (max-aspect-ratio: 1 / 1) {
