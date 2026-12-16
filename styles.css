@@ -487,7 +487,9 @@ main { padding: 0 var(--gutter); }
 @media (prefers-reduced-motion: no-preference) {
   .hero-name, .giant, .wide, .hero-grid, .hero-note-1 { animation: sale var(--dur-3) var(--ease) both; }
   .giant { animation-delay: .08s; } .wide { animation-delay: .16s; } .hero-grid { animation-delay: .24s; } .hero-note-1 { animation-delay: .9s; }
-  body.paged .tav.attiva.entra { animation: sale var(--dur-3) var(--ease) both; }
+  /* backwards, non both: a fine animazione la tavola non deve tenere una trasformazione,
+     che renderebbe la sezione il riferimento delle anteprime fisse dei progetti */
+  body.paged .tav.attiva.entra { animation: sale var(--dur-3) var(--ease) backwards; }
   .q-line { animation: draw 1.2s var(--ease) .4s both; }
   .q-blue .q-line { animation-delay: 1.2s; }
   /* Le comparse allo scorrimento valgono solo quando script.js ha preparato la pagina */
