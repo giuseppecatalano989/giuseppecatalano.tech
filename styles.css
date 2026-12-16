@@ -392,6 +392,13 @@ main { padding: 0 var(--gutter); }
 .pv-progress i:nth-child(2) { background: #f2a65a; } .pv-progress i:nth-child(3) { background: #b594f6; }
 .pv-family { background: #e9f3ec; color: #29352f; }
 .pv-family b { color: #176854; }
+.pv-scandaglio { background: #16191c; color: #e8e6e0; background-image: radial-gradient(120% 70% at 50% 120%, rgba(134, 191, 220, .16), transparent 70%); }
+.pv-scandaglio b { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-style: italic; font-weight: 500; font-size: 26px; }
+.pv-scandaglio small { color: #86bfdc; opacity: 1; }
+.pv-sonda { position: absolute; right: 16px; top: 20px; display: flex; align-items: flex-start; gap: 7px; font-family: var(--mono); font-size: 11px; color: #9fb4c2; }
+.pv-sonda i { font-style: normal; display: grid; justify-items: center; gap: 3px; padding-top: var(--y); }
+.pv-sonda i::before { content: ''; width: 1px; height: calc(var(--y) + 8px); margin-top: calc(-1 * var(--y)); background: rgba(134, 191, 220, .45); }
+.pv-sonda i.w { color: #eaa542; }
 .pv-metis { background: #0f2e33; color: #e6ecea; }
 .pv-metis img, .pv-quadra img, .pv-comitas img, .pv-minerva img { border-radius: 12px; }
 .pv-metis small { color: #9db5b2; opacity: 1; }

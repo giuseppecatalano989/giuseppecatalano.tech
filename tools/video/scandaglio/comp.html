@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Scandaglio — video di presentazione</title>
+<style>
+  @font-face { font-family: 'Inter'; font-weight: 400; src: url('../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 500; src: url('../node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 600; src: url('../node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 700; src: url('../node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2'); }
+  @font-face { font-family: 'Inter'; font-weight: 800; src: url('../node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2'); }
+  @font-face { font-family: 'Spectral'; font-style: italic; font-weight: 400; src: url('fonts/spectral-400-italic-latin.woff2'); }
+  @font-face { font-family: 'Spectral'; font-style: italic; font-weight: 500; src: url('fonts/spectral-500-italic-latin.woff2'); }
+
+  /* Concept "la carta nautica": fondo di grafite, isobate che scorrono piano, l'eco del sonar
+     dietro la finestra, le copertine che scendono come il piombo sulla sagola */
+  :root { --fondo: #16191c; --fondo-2: #1d2125; --linea: #333a41; --carta: #e8e6e0; --carta-2: #a9adb0;
+    --mare: #86bfdc; --mare-scuro: #1d5f8a; --ok: #5bc98a; --avviso: #eaa542; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--fondo); overflow: hidden; }
+  #stage { position: relative; overflow: hidden; font-family: 'Inter', sans-serif; color: var(--carta);
+    background: radial-gradient(ellipse 110% 90% at 70% 110%, #1b2a33 0%, var(--fondo) 58%, #111315 100%); }
+  .f16 #stage { width: 1920px; height: 1080px; }
+  .f45 #stage { width: 1080px; height: 1350px; }
+
+  .fog { position: absolute; border-radius: 50%; opacity: 0; }
+  .fog1 { width: 1300px; height: 900px; background: radial-gradient(closest-side, rgba(134,191,220,.13), rgba(134,191,220,0)); }
+  .fog2 { width: 1000px; height: 900px; background: radial-gradient(closest-side, rgba(232,230,224,.06), rgba(232,230,224,0)); }
+  .grain { position: absolute; inset: 0; opacity: .07; mix-blend-mode: overlay; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(6,8,10,.5) 100%); }
+
+  /* Isobate e quote della carta nautica */
+  svg.carta { position: absolute; left: -240px; top: -120px; pointer-events: none; opacity: 0; }
+  svg.carta path { fill: none; stroke: var(--mare); stroke-width: 1.3; }
+  svg.carta text { fill: var(--mare); font-family: 'Spectral', serif; font-style: italic; font-size: 22px; }
+  /* Eco del sonar dietro alla finestra */
+  svg.eco { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  svg.eco circle { fill: none; stroke: var(--mare); stroke-width: 1.6; }
+
+  /* Testi delle scene */
+  .copy { position: absolute; }
+  .eyebrow { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 22px; color: var(--mare); margin-bottom: 14px; }
+  .eyebrow i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--mare); box-shadow: 0 0 0 6px rgba(134,191,220,.16); }
+  .line { display: inline-block; overflow: hidden; vertical-align: top; white-space: nowrap; padding: 6px 16px 26px; margin: 0 -16px -20px; }
+  .w { display: inline-block; will-change: transform; }
+  .l1 { font-weight: 700; font-size: 58px; line-height: 1.08; letter-spacing: -.03em; color: #f3f1ec; }
+  .l2 { font-family: 'Spectral', serif; font-style: italic; font-weight: 400; font-size: 66px; line-height: 1.0; letter-spacing: -.01em; color: var(--mare); }
+  .copy .line + .line { margin-left: 4px; }
+  .f45 .copy { text-align: center; }
+  .f45 .eyebrow { justify-content: center; font-size: 20px; }
+  .f45 .copy .line { display: block; margin-left: auto !important; margin-right: auto; }
+  .f45 .l1 { font-size: 58px; } .f45 .l2 { font-size: 66px; }
+
+  .chip { position: absolute; display: inline-flex; align-items: center; gap: 14px; padding: 13px 26px 13px 13px; border-radius: 999px;
+    background: rgba(232,230,224,.97); color: var(--fondo); font-weight: 600; font-size: 24px; white-space: nowrap; opacity: 0;
+    box-shadow: 0 22px 50px rgba(0,0,0,.45); }
+  .chip b { width: 38px; height: 38px; border-radius: 50%; background: var(--mare-scuro); display: grid; place-items: center; flex: none; }
+  .chip b svg { width: 19px; height: 19px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .f45 .chip { font-size: 21px; padding: 11px 22px 11px 11px; }
+
+  .stat { position: absolute; padding: 20px 30px 20px; border-radius: 22px; background: var(--mare); color: var(--fondo); opacity: 0;
+    box-shadow: 0 30px 70px rgba(0,0,0,.5); }
+  .stat .v { font-family: 'Spectral', serif; font-style: italic; font-weight: 500; font-size: 86px; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+  .stat .k { margin-top: 6px; font-size: 21px; font-weight: 600; color: rgba(22,25,28,.74); white-space: nowrap; }
+  .f45 .stat .v { font-size: 66px; }
+  .f45 .stat .k { font-size: 18px; }
+
+  /* Copertine: la sagola scende dall'alto, il fondo si apre e l'eco parte dal titolo */
+  .card { position: absolute; inset: 0; pointer-events: none; }
+  .card .bg { position: absolute; inset: 0; transform: scaleY(0); transform-origin: top; }
+  .card .sagola { position: absolute; left: 50%; top: 0; width: 2px; height: 34%; margin-left: -1px; transform: scaleY(0); transform-origin: top; }
+  .card .piombo { position: absolute; left: 50%; top: 34%; width: 18px; height: 26px; margin-left: -9px; clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%); opacity: 0; }
+  .card .eco { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; border: 2px solid; opacity: 0; }
+  .card .in { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .card .line { display: block; padding: 20px 50px 80px; margin: 0 -50px -64px; }
+  .card .n { font-family: 'Spectral', serif; font-style: italic; font-weight: 500; font-size: 40px; opacity: 0; margin-bottom: 0; }
+  .card .t { font-family: 'Spectral', serif; font-style: italic; font-weight: 500; font-size: 150px; letter-spacing: -.02em; line-height: 1; }
+  .card .s { max-width: 1300px; margin: 22px auto 0; font-weight: 500; font-size: 36px; letter-spacing: -.01em; opacity: 0; }
+  .f45 .card .t { font-size: 104px; }
+  .f45 .card .s { max-width: 900px; font-size: 29px; padding: 0 60px; }
+  .tone-a .bg { background: var(--mare-scuro); } .tone-a { color: #f3f1ec; } .tone-a .s { color: #bfdcec; } .tone-a .n { color: var(--mare); }
+  .tone-b .bg { background: var(--carta); } .tone-b { color: var(--fondo); } .tone-b .s { color: var(--mare-scuro); } .tone-b .n { color: var(--mare-scuro); }
+  .tone-c .bg { background: var(--mare); } .tone-c { color: var(--fondo); } .tone-c .s { color: rgba(22,25,28,.78); } .tone-c .n { color: var(--fondo); }
+  .tone-a .sagola, .tone-a .piombo { background: #f3f1ec; } .tone-a .eco { border-color: rgba(134,191,220,.55); }
+  .tone-b .sagola, .tone-b .piombo { background: var(--fondo); } .tone-b .eco { border-color: rgba(29,95,138,.4); }
+  .tone-c .sagola, .tone-c .piombo { background: var(--fondo); } .tone-c .eco { border-color: rgba(22,25,28,.3); }
+
+  /* Finestra con l'app */
+  .persp { position: absolute; inset: 0; perspective: 2600px; z-index: 1; }
+  #copies, #chips, #stats, #cards { position: absolute; inset: 0; pointer-events: none; }
+  #copies, #chips, #stats { z-index: 3; }
+  #cards { z-index: 4; }
+  .center, .trio { z-index: 5; }
+  .rig { position: absolute; left: 0; top: 0; transform-style: preserve-3d; will-change: transform; opacity: 0; transform-origin: 50% 40%; }
+  .win { position: relative; border-radius: 16px; overflow: hidden; background: var(--fondo);
+    box-shadow: 0 80px 160px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.1); }
+  .win .bar { position: relative; height: 40px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #22272b; border-bottom: 1px solid #2c3237; }
+  .win .bar span { width: 12px; height: 12px; border-radius: 50%; }
+  .win .bar span:nth-child(1) { background: #ff5f57; } .win .bar span:nth-child(2) { background: #febc2e; } .win .bar span:nth-child(3) { background: #28c840; }
+  .win .bar .tit { position: absolute; left: 0; right: 0; text-align: center; font-size: 15px; font-weight: 600; color: #9aa3ab; }
+  .win img { display: block; background: var(--fondo); }
+  .glare { position: absolute; left: 0; right: 0; bottom: 0; top: 40px; pointer-events: none; background: linear-gradient(120deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0) 78%, rgba(255,255,255,.03) 100%); }
+
+  /* Apertura e chiusura */
+  .center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .mark { display: inline-flex; align-items: center; gap: 36px; }
+  .mark img { width: 176px; height: 176px; filter: drop-shadow(0 30px 60px rgba(0,0,0,.5)); }
+  .mark b { font-family: 'Spectral', serif; font-style: italic; font-weight: 500; font-size: 180px; letter-spacing: -.02em; color: #f3f1ec; line-height: 1; padding-right: 20px; }
+  .f45 .mark { flex-direction: column; gap: 18px; }
+  .f45 .mark img { width: 150px; height: 150px; }
+  .f45 .mark b { font-size: 150px; }
+  .tagline { margin-top: 36px; font-weight: 500; font-size: 32px; color: var(--carta-2); }
+  .tagline em { font-family: 'Spectral', serif; font-weight: 400; color: var(--mare); font-size: 38px; }
+  .f45 .tagline { font-size: 27px; padding: 0 60px; }
+  .f45 .tagline em { display: block; font-size: 34px; margin-bottom: 8px; }
+  .trio { position: absolute; inset: 0; display: grid; place-items: center; }
+  .outro-l1 { font-weight: 700; font-size: 96px; letter-spacing: -.035em; line-height: 1.06; color: #f3f1ec; }
+  .outro-l2 { font-family: 'Spectral', serif; font-style: italic; font-weight: 400; font-size: 110px; letter-spacing: -.01em; line-height: 1.0; color: var(--mare); }
+  .f45 .outro-l1 { font-size: 62px; } .f45 .outro-l2 { font-size: 72px; }
+  #outro .line, #trio .line { display: block; width: max-content; margin-left: auto; margin-right: auto; padding: 10px 24px 36px; margin-bottom: -28px; }
+  .stmt .outro-l1 { font-size: 88px; } .stmt .outro-l2 { font-size: 100px; }
+  .f45 .stmt .outro-l1 { font-size: 58px; } .f45 .stmt .outro-l2 { font-size: 66px; }
+  .outro-mark { margin-top: 60px; display: inline-flex; align-items: center; gap: 18px; }
+  .outro-mark img { width: 66px; height: 66px; }
+  .outro-mark b { font-family: 'Spectral', serif; font-style: italic; font-weight: 500; font-size: 58px; }
+  .byline { margin-top: 30px; font-size: 24px; font-weight: 500; color: var(--carta-2); }
+  .f45 .byline { font-size: 20px; padding: 0 40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="fog fog1"></div><div class="fog fog2"></div>
+  <svg class="carta" id="carta"></svg>
+  <svg class="eco" id="eco"></svg>
+  <div class="persp">
+    <div class="rig" id="rig">
+      <div class="win" id="win"><div class="bar"><span></span><span></span><span></span><div class="tit">Scandaglio</div></div>
+        <img id="scr" alt=""><div class="glare"></div></div>
+    </div>
+  </div>
+
+  <div id="copies"></div>
+  <div id="chips"></div>
+  <div id="stats"></div>
+  <div id="cards"></div>
+
+  <div class="center" id="intro"><div>
+    <div class="mark" id="introMark"><img src="logo.svg" alt=""><b>Scandaglio</b></div>
+    <div class="tagline" id="introTag"><em>Sonda la rete, fino in fondo.</em> Monitoraggio e diagnosi per macOS e Windows</div>
+  </div></div>
+  <div class="trio" id="trio"><div class="stmt"><div class="line"><span class="outro-l1 w" id="st1">Quando la rete rallenta,</span></div><div class="line"><span class="outro-l2 w" id="st2">scopri dove e perché.</span></div></div></div>
+
+  <div class="center" id="outro"><div>
+    <div class="line"><span class="outro-l1 w" id="o1">Sonda la rete,</span></div>
+    <div class="line"><span class="outro-l2 w" id="o2">fino in fondo.</span></div>
+    <div class="outro-mark" id="outroMark"><img src="logo.svg" alt=""><b>Scandaglio</b></div>
+    <div class="byline" id="byline">Software progettato da Giuseppe Catalano · Dati di esempio</div>
+  </div></div>
+
+  <div class="grain"></div><div class="vignette"></div>
+</div>
+
+<script src="../node_modules/gsap/dist/gsap.min.js"></script>
+<script src="counts.js"></script>
+<script>
+const FMT = new URLSearchParams(location.search).get('fmt') === '45' ? '45' : '16';
+document.documentElement.className = 'f' + FMT;
+const W = FMT === '16' ? 1920 : 1080, H = FMT === '16' ? 1080 : 1350;
+const FPS = 30;
+const $ = id => document.getElementById(id);
+const CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- Scene ---------- */
+const SCENES = [
+  { id: 'cala', card: ['Monitoraggio', 'Un ping continuo verso router, server e siti, e dodici test sulla rete.', 'a'],
+    eyebrow: 'Avvio', l1: 'Un clic, e parte', l2: 'il monitoraggio della rete.',
+    points: ['Router, server e siti web', 'Un ping al secondo per bersaglio', 'Dodici test in sequenza'], focus: [56, 40, [[4.4, 1.12]]] },
+  { id: 'fondale', eyebrow: 'Test diagnostici', l1: 'Dodici test sulla rete,', l2: 'disegnati sul fondale.',
+    points: ['Wi-Fi, DNS, porte e MTU', 'Percorso e velocità', 'Ogni cifra, i secondi di un test'],
+    stat: [1.4, 12, 0, '', ' test', 'eseguiti in sequenza'], focus: [57, 44, [[3.6, 1.42]]] },
+  { id: 'grafico', card: ['Bersagli', 'Latenza, perdite e interruzioni di ogni bersaglio, secondo per secondo.', 'b'],
+    eyebrow: 'Bersagli', l1: 'Il server rallenta?', l2: 'Lo vedi subito.',
+    points: ['Una soglia per ogni bersaglio', 'Perdite e interruzioni segnate', 'Media, jitter e percentili'],
+    stat: [6.4, 3.23, 2, '', ' %', 'di pacchetti persi dal server'], focus: [49, 47, [[5.0, 1.3]]] },
+  { id: 'test', card: ['Diagnosi', 'Ogni test dice cosa ha trovato e cosa significa, senza gergo.', 'a'],
+    eyebrow: 'Diagnosi', l1: 'Ogni avviso,', l2: 'spiegato in chiaro.',
+    points: ['MTU 1492, tipico delle linee PPPoE', 'IPv6 non disponibile sulla linea'], focus: [45, 56, [[2.7, 1.24]]] },
+  { id: 'rete', eyebrow: 'Configurazione', l1: 'Indirizzi, Wi-Fi e DNS,', l2: 'in una sola pagina.',
+    points: ['IP locale e gateway', 'Canale e segnale del Wi-Fi'], focus: [40, 36, [[1.6, 1.18]]] },
+  { id: 'report', card: ['Report', 'A fine sessione, un report da consegnare a chi gestisce la rete.', 'c'],
+    eyebrow: 'Report di sessione', l1: 'Un report che spiega', l2: 'cosa è successo.',
+    points: ['Riepilogo per bersaglio', 'Interruzioni con orario e durata', 'Esportazione Excel, CSV e PDF'],
+    stat: [5.6, 97.75, 2, '', ' %', 'disponibilità del server'] },
+];
+
+/* ---------- Tempi ---------- */
+const INTRO = 4.2, TRIO = 3.4, CARD = 2.3, OUTRO_DUR = 6.5;
+let t = INTRO + TRIO;
+SCENES.forEach(s => {
+  if (s.card) { s.cardStart = t; t += CARD; }
+  s.start = t; s.dur = COUNTS[s.id] / FPS; t += s.dur;
+});
+const OUTRO = t, END = t + OUTRO_DUR;
+
+/* ---------- Geometria ---------- */
+const G = FMT === '16' ? {
+  win: { x: 520, y: 182, w: 1340, rotY: -7 },
+  copy: { left: 64, top: 40, width: 1800 },
+  chip: i => [[44, 470], [44, 596], [44, 722]][i],
+  stat: { left: 44, top: 856 },
+} : {
+  win: { x: 20, y: 390, w: 1040, rotY: 0 },
+  copy: { left: 40, top: 78, width: 1000 },
+  chip: i => [[40, 1100], [300, 1176], [560, 1252]][i],
+  stat: { left: 640, top: 262 },
+};
+const scrH = Math.round(G.win.w * 900 / 1440);
+$('win').style.width = G.win.w + 'px';
+$('scr').style.width = G.win.w + 'px'; $('scr').style.height = scrH + 'px';
+const posW = () => ({ x: G.win.x, y: G.win.y, rotationY: G.win.rotY, rotationX: 2, scale: 1 });
+
+/* Carta nautica: isobate ondulate e quote in corsivo, generate con un seme fisso */
+let seme = 7;
+const rnd = () => (seme = (seme * 16807) % 2147483647) / 2147483647;
+const CW = W + 480, CH = H + 240;
+const carta = $('carta');
+carta.setAttribute('width', CW); carta.setAttribute('height', CH);
+let svg = '';
+const NI = FMT === '16' ? 11 : 13;
+for (let k = 0; k < NI; k++) {
+  const y0 = CH * (k + .5) / NI, a1 = 18 + rnd() * 34, a2 = 8 + rnd() * 16, f1 = .0017 + rnd() * .0018, f2 = .004 + rnd() * .004, p1 = rnd() * 6.3, p2 = rnd() * 6.3;
+  let d = '';
+  for (let x = 0; x <= CW; x += 24) d += (x ? 'L' : 'M') + x + ' ' + (y0 + a1 * Math.sin(x * f1 + p1) + a2 * Math.sin(x * f2 + p2)).toFixed(1);
+  svg += `<path d="${d}" opacity="${(.06 + rnd() * .07).toFixed(3)}"/>`;
+  const qx = 120 + rnd() * (CW - 240);
+  svg += `<text x="${qx.toFixed(0)}" y="${(y0 + a1 * Math.sin(qx * f1 + p1) + a2 * Math.sin(qx * f2 + p2) - 10).toFixed(0)}" opacity=".16">${6 + k * 4}</text>`;
+}
+for (let k = 0; k < 26; k++) svg += `<text x="${(rnd() * CW).toFixed(0)}" y="${(rnd() * CH).toFixed(0)}" opacity="${(.05 + rnd() * .07).toFixed(3)}" font-size="${(16 + rnd() * 8).toFixed(0)}">${(2 + rnd() * 40).toFixed(0)}</text>`;
+carta.innerHTML = svg;
+
+// Eco del sonar: cerchi che si allargano dal centro della finestra (disegnati in renderAt)
+const cx = G.win.x + G.win.w / 2, cy = G.win.y + scrH / 2;
+const NECO = 4, PERIODO = 4.8, R0 = 260, R1 = 1250;
+$('eco').innerHTML = Array.from({ length: NECO }, () => `<circle cx="${cx}" cy="${cy}" r="${R0}" opacity="0"/>`).join('');
+const ECO = [...$('eco').querySelectorAll('circle')];
+const ecoLiv = { v: 0 };
+
+/* ---------- Costruzione ---------- */
+let NCARD = 0;
+const words = (txt, cls) => txt.split(' ').map(w => `<span class="w ${cls}">${w}&nbsp;</span>`).join('');
+const fmtNum = (v, dec) => v.toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+SCENES.forEach((s, i) => {
+  const el = document.createElement('div');
+  el.className = 'copy'; el.id = 'copy' + i;
+  Object.assign(el.style, { left: G.copy.left + 'px', top: G.copy.top + 'px', width: G.copy.width + 'px' });
+  el.innerHTML = `<div class="eyebrow"><i></i><span>${s.eyebrow}</span></div>
+    <span class="line">${words(s.l1, 'l1')}</span><span class="line">${words(s.l2, 'l2')}</span>`;
+  $('copies').append(el);
+  s.points.forEach((p, j) => {
+    const [x, y] = G.chip(j);
+    const d = document.createElement('div');
+    d.className = 'chip'; d.id = `chip${i}_${j}`;
+    d.style.left = x + 'px'; d.style.top = y + 'px';
+    d.innerHTML = `<b>${CHECK}</b>${p}`;
+    $('chips').append(d);
+  });
+  if (s.stat) {
+    const st = document.createElement('div');
+    st.className = 'stat'; st.id = 'stat' + i;
+    st.style.left = G.stat.left + 'px'; st.style.top = G.stat.top + 'px';
+    st.innerHTML = `<div class="v" id="statv${i}">${s.stat[3] + fmtNum(0, s.stat[2]) + s.stat[4]}</div><div class="k">${s.stat[5]}</div>`;
+    $('stats').append(st);
+  }
+  if (s.card) {
+    const cd = document.createElement('div');
+    cd.className = 'card tone-' + s.card[2]; cd.id = 'card' + i;
+    cd.innerHTML = `<div class="bg"></div><div class="eco"></div><div class="sagola"></div><div class="piombo"></div><div class="in"><div><div class="n">${String(++NCARD).padStart(2, '0')}</div><div class="line"><span class="t w">${s.card[0]}</span></div><div class="s">${s.card[1]}</div></div></div>`;
+    $('cards').append(cd);
+  }
+});
+
+/* ---------- Timeline ---------- */
+const tl = gsap.timeline({ paused: true });
+gsap.set('.fog1', { x: W * .4, y: H * .35 }); gsap.set('.fog2', { x: -W * .2, y: -H * .1 });
+tl.to('.fog', { opacity: 1, duration: 1.8, ease: 'power2.out' }, 0);
+tl.to('.fog1', { x: -W * .1, y: H * .05, duration: END, ease: 'sine.inOut' }, 0);
+tl.to('.fog2', { x: W * .45, y: H * .4, duration: END, ease: 'sine.inOut' }, 0);
+// La carta deriva lentamente, come vista dalla barca che avanza
+tl.to('#carta', { opacity: 1, duration: 2.4, ease: 'power2.out' }, 0.1);
+tl.fromTo('#carta', { x: 0, y: 0 }, { x: -420, y: -90, duration: END, ease: 'none', immediateRender: false }, 0);
+gsap.set('#eco', { opacity: 0 });
+
+// Apertura: il marchio affiora dal fondo
+gsap.set('#introMark', { opacity: 0, y: 40, filter: 'blur(14px)' });
+gsap.set('#introTag', { opacity: 0, y: 16 });
+tl.to('#introMark', { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.3, ease: 'expo.out' }, 0.35);
+tl.to('#introTag', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, 1.1);
+tl.to('#intro', { y: -60, opacity: 0, filter: 'blur(10px)', duration: 0.5, ease: 'power2.in' }, INTRO - 0.5);
+gsap.set(['#st1', '#st2'], { yPercent: 175 });
+tl.to('#st1', { yPercent: 0, duration: 0.9, ease: 'expo.out' }, INTRO + 0.1);
+tl.to('#st2', { yPercent: 0, duration: 0.9, ease: 'expo.out' }, INTRO + 0.32);
+tl.to(['#st1', '#st2'], { yPercent: -175, duration: 0.45, stagger: 0.05, ease: 'power3.in' }, INTRO + TRIO - 0.55);
+
+// Copertina: la sagola scende, il fondo cala dall'alto, l'eco parte dal titolo, poi tutto risale
+function copertina(id, T, dur) {
+  const sel = '#' + id;
+  gsap.set(`${sel} .t`, { yPercent: 320 });
+  tl.fromTo(`${sel} .bg`, { scaleY: 0, transformOrigin: 'center top' }, { scaleY: 1, duration: 0.42, ease: 'power3.inOut', immediateRender: false }, T);
+  tl.fromTo(`${sel} .sagola`, { scaleY: 0 }, { scaleY: 1, duration: 0.55, ease: 'power2.out', immediateRender: false }, T + 0.2);
+  tl.fromTo(`${sel} .piombo`, { opacity: 0, y: -380 }, { opacity: 1, y: 0, duration: 0.55, ease: 'power2.out', immediateRender: false }, T + 0.2);
+  tl.fromTo(`${sel} .eco`, { opacity: .9, scale: .08 }, { opacity: 0, scale: 1.3, duration: 1.4, ease: 'power2.out', immediateRender: false }, T + 0.62);
+  tl.to(`${sel} .t`, { yPercent: 0, duration: 0.75, ease: 'expo.out' }, T + 0.3);
+  tl.fromTo([`${sel} .s`, `${sel} .n`], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: 'expo.out', immediateRender: false }, T + 0.55);
+  tl.to([`${sel} .in`, `${sel} .sagola`, `${sel} .piombo`], { opacity: 0, y: -50, duration: 0.3, ease: 'power2.in' }, T + dur - 0.42);
+  tl.set(`${sel} .bg`, { transformOrigin: 'center top' }, T + dur - 0.38);
+  tl.to(`${sel} .bg`, { scaleY: 0, duration: 0.42, ease: 'power3.inOut' }, T + dur - 0.38);
+}
+
+SCENES.forEach((s, i) => {
+  const T = s.start;
+  if (s.card) {
+    copertina('card' + i, s.cardStart, CARD);
+    const coperto = s.cardStart + 0.44;
+    tl.set('#rig', { ...posW(), scale: 1.08, opacity: 1, transformOrigin: '50% 40%' }, coperto);
+    tl.set('#eco', { opacity: 1 }, coperto);
+    tl.to('#rig', { scale: 1, duration: 1.2, ease: 'expo.out' }, s.cardStart + CARD - 0.36);
+  }
+  if (s.focus) {
+    const [ox, oy, passi] = s.focus;
+    tl.set('#rig', { transformOrigin: `${ox}% ${oy}%` }, s.card ? s.cardStart + 0.45 : T - 0.01);
+    passi.forEach(([at, sc], k) => {
+      const fine = k + 1 < passi.length ? passi[k + 1][0] : s.dur - 0.5;
+      tl.to('#rig', { scale: FMT === '16' ? sc : 1 + (sc - 1) * 0.55, duration: Math.min(1.6, Math.max(0.6, fine - at)), ease: 'power2.inOut' }, T + at);
+    });
+    tl.to('#rig', { scale: 1, duration: 0.6, ease: 'power2.inOut' }, T + s.dur - (SCENES[i + 1]?.card ? 0.1 : 0.7));
+  }
+
+  const c = '#copy' + i, ws = `${c} .w`;
+  gsap.set(ws, { yPercent: 175 }); gsap.set(`${c} .eyebrow`, { opacity: 0, x: -20 });
+  tl.to(`${c} .eyebrow`, { opacity: 1, x: 0, duration: 0.6, ease: 'expo.out' }, T + 0.05);
+  tl.to(ws, { yPercent: 0, duration: 0.8, stagger: 0.045, ease: 'expo.out' }, T + 0.12);
+  const uscita = s.focus && s.focus[2][0][1] > 1.2 ? T + s.focus[2][0][0] - 0.15 : T + s.dur - 0.5;
+  tl.to(ws, { yPercent: -175, duration: 0.4, stagger: 0.02, ease: 'power3.in' }, uscita);
+  tl.to(`${c} .eyebrow`, { opacity: 0, duration: 0.3 }, uscita + 0.05);
+
+  const step = Math.min(1.1, (s.dur - 3) / Math.max(1, s.points.length));
+  s.points.forEach((p, j) => {
+    const sel = `#chip${i}_${j}`;
+    tl.fromTo(sel, { opacity: 0, x: -40, scale: .9 }, { opacity: 1, x: 0, scale: 1, duration: 0.6, ease: 'back.out(1.8)', immediateRender: false }, T + 0.9 + j * step);
+    tl.to(sel, { opacity: 0, x: -20, duration: 0.3, ease: 'power2.in' }, T + s.dur - 0.5);
+  });
+
+  if (s.stat) {
+    const [at, v, dec, pre, suf] = s.stat;
+    const box = '#stat' + i, k = { n: 0 };
+    const t0 = T + Math.min(at, s.dur - 2.2);
+    tl.fromTo(box, { opacity: 0, y: 40, scale: .85, rotation: -3 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.7, ease: 'back.out(1.6)', immediateRender: false }, t0);
+    if (v < 10 || Number.isInteger(v) && v < 20) gsap.set(k, { n: v }), $('statv' + i).textContent = pre + fmtNum(v, dec) + suf;
+    else tl.to(k, { n: v, duration: 1.3, ease: 'power3.out', onUpdate: () => { $('statv' + i).textContent = pre + fmtNum(k.n, dec) + suf; } }, t0 + 0.1);
+    tl.to(box, { opacity: 0, y: -20, duration: 0.3, ease: 'power2.in' }, T + s.dur - 0.45);
+  }
+});
+
+// L'eco del sonar è presente solo mentre si vede la finestra
+tl.fromTo(ecoLiv, { v: 0 }, { v: 1, duration: 1.2, immediateRender: false }, SCENES[0].cardStart + 0.44);
+tl.to(ecoLiv, { v: 0, duration: 0.6 }, OUTRO - 0.3);
+
+// Chiusura
+gsap.set('#outro', { opacity: 0 }); gsap.set(['#o1', '#o2'], { yPercent: 175 });
+gsap.set('#outroMark', { opacity: 0, y: 20, filter: 'blur(10px)' }); gsap.set('#byline', { opacity: 0, y: 14 });
+tl.to('#rig', { scale: .62, opacity: 0, y: '+=160', duration: 0.8, ease: 'power3.in' }, OUTRO - 0.3);
+tl.set('#outro', { opacity: 1 }, OUTRO);
+tl.to('#o1', { yPercent: 0, duration: 1, ease: 'expo.out' }, OUTRO + 0.4);
+tl.to('#o2', { yPercent: 0, duration: 1, ease: 'expo.out' }, OUTRO + 0.65);
+tl.to('#outroMark', { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease: 'expo.out' }, OUTRO + 1.4);
+tl.to('#byline', { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out' }, OUTRO + 2.1);
+tl.to('#stage', { opacity: 0, duration: 0.6, ease: 'power1.in' }, END - 0.6);
+tl.set({}, {}, END);
+
+/* ---------- Un fotogramma al tempo t ---------- */
+SCENES.forEach(s => { s.swap = s.card ? s.cardStart + 0.44 : s.start; });
+let lastSrc = '';
+window.renderAt = async (time) => {
+  const s = [...SCENES].reverse().find(x => time >= x.swap) || SCENES[0];
+  const local = Math.max(0, time - s.start);
+  const n = Math.min(COUNTS[s.id], Math.floor(local * FPS) + 1);
+  const src = `frames/${s.id}/${String(n).padStart(5, '0')}.jpg`;
+  if (lastSrc !== src) { $('scr').src = src; lastSrc = src; await $('scr').decode().catch(() => {}); }
+  tl.seek(time, false);
+  ECO.forEach((c, k) => {
+    const f = ((time / PERIODO) + k / NECO) % 1;
+    c.setAttribute('r', (R0 + (R1 - R0) * (1 - Math.pow(1 - f, 2))).toFixed(1));
+    c.setAttribute('opacity', (ecoLiv.v * .2 * Math.pow(1 - f, 1.6)).toFixed(3));
+  });
+};
+window.DURATION = END;
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].filter(i => i.src).map(i => i.decode().catch(() => {})))).then(() => window.renderAt(0)).then(() => true);
+</script>
+</body>
+</html>

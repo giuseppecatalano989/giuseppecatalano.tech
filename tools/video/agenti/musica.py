@@ -17,6 +17,7 @@ VARIANTI = {
     'comitas':  dict(bpm=96, base=62, giro=[(0, 'M'), (7, 'M'), (-3, 'm'), (5, 'M')], seme=23),     # Re maggiore: D A Bm G
     'minerva':  dict(bpm=92, base=55, giro=[(0, 'M'), (-5, 'M'), (-3, 'm'), (2, 'M')], seme=31),    # Sol maggiore: G D Em A
     'quadra':   dict(bpm=104, base=60, giro=[(0, 'M'), (-3, 'm'), (5, 'M'), (7, 'M')], seme=11),   # Do maggiore: C Am F G
+    'scandaglio': dict(bpm=88, base=52, giro=[(0, 'm'), (-4, 'M'), (-7, 'M'), (-2, 'M')], seme=47),  # Mi minore: Em C A D, lento come il fondale
 }
 
 

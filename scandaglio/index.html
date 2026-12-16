@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scandaglio — Monitoraggio e diagnosi della rete</title>
+<meta name="description" content="Scandaglio tiene d'occhio router, server e siti con un ping continuo, esegue dodici test sulla rete e scrive il report per chi la gestisce. Per macOS e Windows.">
+<meta property="og:title" content="Scandaglio — Sonda la rete, fino in fondo.">
+<meta property="og:description" content="Ping continuo, dodici test diagnostici e un report chiaro da girare a chi gestisce la rete. Per macOS e Windows.">
+<meta name="theme-color" content="#16191c">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scandaglio.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="back-pill" href="../#tav-04" aria-label="Torna al portfolio">
+    <span class="back-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+  </a>
+  <a class="logo" href="#top"><img src="img/favicon.svg" alt="" width="28" height="28">Scandaglio</a>
+  <span aria-hidden="true"></span>
+</header>
+
+<!-- La sagola: scende lungo il margine con lo scorrimento e segna la profondità (solo schermi larghi) -->
+<div class="sagola" aria-hidden="true"><i class="sagola-filo"></i><span class="sagola-piombo"><b id="profondita">0</b> m</span></div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Sonda la rete,<br><em>fino in fondo.</em></h1>
+      <p class="lead">Scandaglio tiene d'occhio router, server e siti con un ping continuo, esegue dodici test sulla rete e scrive il report per chi la gestisce.</p>
+      <div class="cta">
+        <button type="button" class="btn btn-play" data-demo hidden>
+          <span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          Guarda la demo
+        </button>
+      </div>
+      <p class="stato"><i aria-hidden="true"></i>In produzione · versione 1.3 · macOS e Windows</p>
+    </div>
+
+    <figure class="fondale">
+      <div class="fondale-scena">
+        <video id="fondale" muted loop playsinline preload="metadata" poster="video/fondale.jpg" width="1140" height="320" aria-describedby="fondale-dida">
+          <source src="video/fondale.mp4" type="video/mp4">
+        </video>
+      </div>
+      <figcaption id="fondale-dida">Dall'app: durante il monitoraggio una barca cala lo scandaglio e ogni test lascia sul fondale la sua quota.</figcaption>
+    </figure>
+  </section>
+
+  <!-- MONITORAGGIO -->
+  <section class="tratto" id="monitoraggio">
+    <div class="tratto-testo">
+      <h2>Un ping continuo su tutto ciò che conta.</h2>
+      <p>Router, server gestionale, DNS e sito aziendale: ogni bersaglio ha la sua scheda con latenza, perdita e l'andamento degli ultimi minuti. In alto, una riga sola dice se la rete sta bene.</p>
+      <ul class="note">
+        <li>Soglie di allarme per latenza e perdita</li>
+        <li>Interruzioni registrate con inizio, fine e durata</li>
+        <li>Sessioni salvate da riaprire e confrontare</li>
+      </ul>
+    </div>
+    <figure class="finestra">
+      <span class="finestra-barra" aria-hidden="true"><i></i><i></i><i></i><b>Scandaglio</b></span>
+      <img src="img/monitoraggio.webp" width="1440" height="900" loading="lazy" decoding="async" alt="La pagina Monitoraggio: in alto lo stato Rete OK, al centro la scena del fondale con le quote dei test, in basso le schede dei cinque bersagli con latenza e grafico.">
+    </figure>
+  </section>
+
+  <section class="tratto tratto-rovescio" id="grafico">
+    <div class="tratto-testo">
+      <h2>Si vede subito dove e da quando.</h2>
+      <p>Il server gestionale passa da 5 a quasi 90 millisecondi? La sua scheda si colora, il grafico mostra il momento esatto in cui ha superato la soglia e la tabella accanto riporta minimo, media, p95 e jitter.</p>
+    </div>
+    <figure class="finestra">
+      <span class="finestra-barra" aria-hidden="true"><i></i><i></i><i></i><b>Scandaglio</b></span>
+      <img src="img/grafico.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Il dettaglio del Server gestionale: grafico della latenza che sale oltre la linea arancione della soglia, con le statistiche della sessione a destra.">
+    </figure>
+  </section>
+
+  <!-- DODICI TEST -->
+  <section class="test" id="test">
+    <div class="sec-head">
+      <h2>Dodici test, in parole chiare.</h2>
+      <p>Girano in sequenza mentre il monitoraggio continua. Ognuno dice cosa ha trovato e cosa significa, senza gergo.</p>
+    </div>
+    <ol class="quote">
+      <li><span class="q-n">01</span><b>Rete e gateway</b><span>Indirizzo del computer, router e DNS in uso; avvisa quando cambiano.</span></li>
+      <li><span class="q-n">02</span><b>Wi-Fi</b><span>Segnale, rumore, canale e velocità di collegamento.</span></li>
+      <li><span class="q-n">03</span><b>Latenza e perdita</b><span>Il problema è nella rete di casa o oltre il router?</span></li>
+      <li><span class="q-n">04</span><b>DNS</b><span>Il DNS della rete confrontato con Cloudflare, Google e Quad9.</span></li>
+      <li><span class="q-n">05</span><b>Porte e servizi</b><span>Web, posta e SSH: cosa bloccano firewall, router o provider.</span></li>
+      <li><span class="q-n">06</span><b>Siti web</b><span>Tempi di DNS, connessione e TLS, errori di certificato, captive portal.</span></li>
+      <li><span class="q-n">07</span><b>IPv6</b><span>Configurato ma guasto rallenta molti siti: qui si scopre.</span></li>
+      <li><span class="q-n">08</span><b>MTU del percorso</b><span>Un valore basso tradisce VPN, tunnel o PPPoE configurato male.</span></li>
+      <li><span class="q-n">09</span><b>IP pubblico</b><span>Se cambia durante il monitoraggio, la linea si è riconnessa.</span></li>
+      <li><span class="q-n">10</span><b>Ora del computer</b><span>Un orologio sbagliato fa fallire certificati, accessi e VPN.</span></li>
+      <li><span class="q-n">11</span><b>Percorso</b><span>I router attraversati, il doppio NAT e il CGNAT del provider.</span></li>
+      <li><span class="q-n">12</span><b>Velocità e reattività</b><span>Download, upload e reattività sotto carico.</span></li>
+    </ol>
+    <figure class="finestra finestra-larga">
+      <span class="finestra-barra" aria-hidden="true"><i></i><i></i><i></i><b>Scandaglio</b></span>
+      <img src="img/test.webp" width="1440" height="900" loading="lazy" decoding="async" alt="L'elenco dei test diagnostici con l'esito di ciascuno: OK verde per i test superati, un avviso arancione sull'MTU del percorso con la spiegazione in una riga.">
+    </figure>
+  </section>
+
+  <!-- RETE E STRUMENTI -->
+  <section class="tratto" id="rete">
+    <div class="tratto-testo">
+      <h2>Indirizzi, router e Wi-Fi in una pagina.</h2>
+      <p>Interfacce, gateway, DNS, IP pubblico e la rete Wi-Fi a cui siete collegati. Accanto, gli strumenti per le prove al volo: ping, telnet, controllo delle porte, ricerca dei dispositivi nella rete locale e ascolto su una porta.</p>
+    </div>
+    <figure class="finestra">
+      <span class="finestra-barra" aria-hidden="true"><i></i><i></i><i></i><b>Scandaglio</b></span>
+      <img src="img/rete.webp" width="1440" height="900" loading="lazy" decoding="async" alt="La pagina Rete: il nome del computer, l'IP locale, il router, i server DNS e i dati della rete Wi-Fi Studio-Rossi.">
+    </figure>
+  </section>
+
+  <!-- REPORT -->
+  <section class="tratto tratto-rovescio" id="report">
+    <div class="tratto-testo">
+      <h2>Da girare a chi gestisce la rete.</h2>
+      <p>Alla fine della sessione Scandaglio scrive un report: disponibilità di ogni bersaglio, interruzioni, esito dei test e latenza nel tempo. Si apre nel browser e si esporta in PDF, Excel o CSV.</p>
+    </div>
+    <figure class="finestra">
+      <span class="finestra-barra" aria-hidden="true"><i></i><i></i><i></i><b>Report monitoraggio di rete</b></span>
+      <img src="img/report.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Il report della sessione: riepilogo con inviati, persi, latenza media, p95, jitter e disponibilità di ogni bersaglio, seguito dalle interruzioni.">
+    </figure>
+  </section>
+
+  <!-- FINALE -->
+  <section class="final">
+    <h2>Quando la rete rallenta,<br>Scandaglio sa dove guardare.</h2>
+    <button type="button" class="btn btn-play" data-demo hidden>
+      <span class="play-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+      Guarda la demo
+    </button>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Scandaglio è un progetto di <a href="../">Giuseppe Catalano</a>.</p>
+  <a class="back-pill" href="../#tav-04">
+    <span class="back-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+    <span class="back-txt">Torna ai progetti</span>
+  </a>
+</footer>
+
+<!-- Popup con il video dimostrativo (registrato dall'app reale, con dati di prova) -->
+<dialog class="demo-modal" id="demo-modal" aria-label="Video dimostrativo di Scandaglio">
+  <button type="button" class="demo-close" data-close aria-label="Chiudi il video">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="demo-frame">
+    <!-- 16:9 su schermi orizzontali, 4:5 su telefoni e schermi verticali (scelto dallo script) -->
+    <video id="demo-video" controls playsinline preload="none"
+      data-wide="video/presentazione-16x9.mp4" data-wide-poster="video/presentazione-16x9.jpg"
+      data-tall="video/presentazione-4x5.mp4" data-tall-poster="video/presentazione-4x5.jpg"></video>
+  </div>
+</dialog>
+
+<script src="scandaglio.js"></script>
+</body>
+</html>

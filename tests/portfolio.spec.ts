@@ -132,7 +132,7 @@ test('il collegamento "Salta al contenuto" è il primo elemento raggiungibile co
 
 test.describe('filtri dei progetti', () => {
   const casi: [string, string, number][] = [
-    ['Software', 'software', 3],
+    ['Software', 'software', 4],
     ['Siti web', 'sito', 1],
     ['Agenti AI', 'agente', 4],
   ];
@@ -149,8 +149,8 @@ test.describe('filtri dei progetti', () => {
       expect(new URL(page.url()).hash).toBe('#progetti');
 
       await page.getByRole('button', { name: 'Tutti', exact: true }).click();
-      await expect(page.locator('.register li[data-cat]:visible')).toHaveCount(8);
-      await expect(page.locator('#reg-count')).toHaveText('8 progetti');
+      await expect(page.locator('.register li[data-cat]:visible')).toHaveCount(9);
+      await expect(page.locator('#reg-count')).toHaveText('9 progetti');
       expect(new URL(page.url()).searchParams.has('f')).toBe(false);
     });
   }
@@ -165,7 +165,7 @@ test.describe('filtri dei progetti', () => {
   test('un valore di ?f= sconosciuto mostra tutti i progetti', async ({ page }) => {
     await page.goto('/?f=inesistente');
     await expect(page.getByRole('button', { name: 'Tutti', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.register li[data-cat]:visible')).toHaveCount(8);
+    await expect(page.locator('.register li[data-cat]:visible')).toHaveCount(9);
   });
 });
 
