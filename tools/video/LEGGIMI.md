@@ -60,3 +60,19 @@ I testi dei video (categoria in apertura, frase di posizionamento, capitoli nume
 ### Minerva (`minerva/`)
 - Concept "l'archivio": pietra chiara, oliva e bronzo, schede d'archivio che salgono sullo sfondo, copertine che si aprono dal basso.
 - Dati dimostrativi inventati (Brianza Digital Services, i clienti, i colleghi, le pagine di Confluence e Notion).
+
+## Scandaglio (`scandaglio/`)
+Software desktop (repository `network-monitor`, tag v1.3.0): si riprende l'interfaccia vera dell'app, con la pipeline degli agenti
+per estrazione, render e montaggio. Requisiti in più: Python con `scipy` e `numpy` (per la musica) e `@fontsource/inter` (già in `package.json`).
+- `demo/demo.py`: avvia l'app con le sonde di rete sostituite da valori simulati (latenze, esiti dei dodici test, rete Wi-Fi
+  "Studio-Rossi", il server gestionale che rallenta). Nessun pacchetto esce dal computer e nessun dato reale finisce nelle riprese.
+- `node scandaglio/registra.js <sorgenti>` (la cartella con il pacchetto `netmon`): ripresa completa con cursore,
+  `captures/scandaglio/ripresa.mp4` e `marks.json`.
+- `node scandaglio/schermate.js <sorgenti>`: schermate a 1440×900 e il primo giro dei test sul fondale, senza cursore, in
+  `captures/scandaglio/schermate/`. Da lì vengono `scandaglio/img/*.webp` e il loop `scandaglio/video/fondale.mp4` della vetrina.
+- Poi, come per gli agenti: `node agenti/extract.js scandaglio`, `python agenti/musica.py scandaglio 74.5 scandaglio/musica.wav`
+  (variante "scandaglio", Mi minore, lenta), `node agenti/render.js scandaglio 16 out16` e `... 45 out45`,
+  `node agenti/monta.js scandaglio ../../scandaglio 41`. Su Linux: `BROWSER=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+- Concept "la carta nautica": fondo di grafite, isobate che scorrono piano, l'eco del sonar dietro la finestra, copertine che
+  scendono come il piombo sulla sagola, numeri in Spectral corsivo. Il monitoraggio dell'app (i test che calano sul fondale) è il protagonista.
+- Dati dimostrativi inventati (Studio Rossi, il server gestionale, i bersagli e le latenze).

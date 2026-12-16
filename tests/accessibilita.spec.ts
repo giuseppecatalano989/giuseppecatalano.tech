@@ -18,6 +18,7 @@ const pagine = [
   '/tenutabriantea/matrimoni.html',
   '/tenutabriantea/prenota.html',
   '/tenutabriantea/contatti.html',
+  '/scandaglio/',
 ];
 
 for (const pagina of ['/#progetti', '/#chi-sono']) {

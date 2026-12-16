@@ -1,0 +1,11 @@
+{
+ "_note": "seg = tratti della ripresa [inizio, fine, velocità]; inizio e fine sono secondi o segni di marks.json (vedi agenti/extract.js)",
+ "scenes": [
+  {"id": "cala", "seg": [["avvia-1.4", "test#4", 1.3]]},
+  {"id": "fondale", "seg": [["test#4", "test#10+0.8", 2.2], ["giro_fine-0.6", "giro_fine+4", 1.1]]},
+  {"id": "grafico", "seg": [["scorri_bersagli", "grafico+1", 1.2], ["grafico+1", "grafico_fine", 3.0]]},
+  {"id": "test", "seg": [["elenco_test-1.6", "elenco_test+2.3", 0.85]]},
+  {"id": "rete", "seg": [["rete-1.85", "rete+3.4", 1]]},
+  {"id": "report", "seg": [["ferma-1.2", "ferma+1.5", 1], [107.85, 111.6, 1.6], ["report-0.6", "scorri_report+3.4", 1.4]]}
+ ]
+}
